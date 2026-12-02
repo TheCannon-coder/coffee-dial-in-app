@@ -104,3 +104,4 @@ defaults contact to a platform DM, and flags what Chris should verify before sen
 2026-11-27 · content · no new work qualifies (no new GSC pull, no read dates due) · marketing/content/2026-11-27-no-new-work.md
 2026-11-30 · scorecard · memo written · marketing/memos/2026-11-30.md
 2026-12-01 · content · no new work qualifies (all experiments read, Nov 30 pull shows no new signal) · marketing/content/2026-12-01-no-new-work.md
+2026-12-02 · social · 5 drafts · marketing/social/2026-12-02/
