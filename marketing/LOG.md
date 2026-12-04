@@ -106,3 +106,4 @@ defaults contact to a platform DM, and flags what Chris should verify before sen
 2026-12-01 · content · no new work qualifies (all experiments read, Nov 30 pull shows no new signal) · marketing/content/2026-12-01-no-new-work.md
 2026-12-02 · social · 5 drafts · marketing/social/2026-12-02/
 2026-12-03 · outreach · 3 drafts · marketing/outreach/2026-12-03.md
+2026-12-04 · content · no new work qualifies (no new GSC pull since Nov 30, no read dates due) · marketing/content/2026-12-04-no-new-work.md
