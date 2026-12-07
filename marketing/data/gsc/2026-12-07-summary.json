@@ -1,0 +1,64 @@
+{
+  "generated_at": "2026-12-07T04:19:05.082Z",
+  "site": "sc-domain:coffeebrew.coach",
+  "startDate": "2026-11-07",
+  "endDate": "2026-12-04",
+  "totals": {
+    "clicks": 22,
+    "impressions": 5020,
+    "ctr": 0.0044,
+    "position": 13.5
+  },
+  "query_rows": 237,
+  "page_rows": 19,
+  "high_impressions_low_ctr": [
+    {
+      "page": "https://www.coffeebrew.coach/best-affiliate-programs-for-coffee-creators",
+      "impressions": 1250,
+      "ctr": 0.0072,
+      "position": 9.2
+    },
+    {
+      "page": "https://www.coffeebrew.coach/v60",
+      "impressions": 669,
+      "ctr": 0.0029895366218236174,
+      "position": 19.4
+    },
+    {
+      "page": "https://www.coffeebrew.coach/cold-brew",
+      "impressions": 662,
+      "ctr": 0.0015105740181268882,
+      "position": 15.4
+    },
+    {
+      "page": "https://www.coffeebrew.coach/",
+      "impressions": 206,
+      "ctr": 0.0048543689320388345,
+      "position": 14.6
+    },
+    {
+      "page": "https://www.coffeebrew.coach/coffee-grind-size-guide",
+      "impressions": 117,
+      "ctr": 0.008547008547008548,
+      "position": 37.6
+    },
+    {
+      "page": "https://www.coffeebrew.coach/espresso-pulling-too-fast",
+      "impressions": 852,
+      "ctr": 0,
+      "position": 8.7
+    },
+    {
+      "page": "https://www.coffeebrew.coach/aeropress",
+      "impressions": 461,
+      "ctr": 0,
+      "position": 17.5
+    },
+    {
+      "page": "https://www.coffeebrew.coach/moka-pot",
+      "impressions": 226,
+      "ctr": 0,
+      "position": 7.3
+    }
+  ]
+}
