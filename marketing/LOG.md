@@ -109,3 +109,4 @@ defaults contact to a platform DM, and flags what Chris should verify before sen
 2026-12-04 · content · no new work qualifies (no new GSC pull since Nov 30, no read dates due) · marketing/content/2026-12-04-no-new-work.md
 2026-12-07 · scorecard · memo written · marketing/memos/2026-12-07.md
 2026-12-08 · content · no new work qualifies (Dec 7 pull: cold-brew and aeropress still climbing, clusters already covered) · marketing/content/2026-12-08-no-new-work.md
+2026-12-09 · social · 5 drafts · marketing/social/2026-12-09/
