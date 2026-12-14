@@ -1,0 +1,70 @@
+{
+  "generated_at": "2026-12-14T10:49:09.504Z",
+  "site": "sc-domain:coffeebrew.coach",
+  "startDate": "2026-11-14",
+  "endDate": "2026-12-11",
+  "totals": {
+    "clicks": 22,
+    "impressions": 5699,
+    "ctr": 0.0039,
+    "position": 14
+  },
+  "query_rows": 294,
+  "page_rows": 19,
+  "high_impressions_low_ctr": [
+    {
+      "page": "https://www.coffeebrew.coach/best-affiliate-programs-for-coffee-creators",
+      "impressions": 1285,
+      "ctr": 0.0062256809338521405,
+      "position": 9.7
+    },
+    {
+      "page": "https://www.coffeebrew.coach/v60",
+      "impressions": 745,
+      "ctr": 0.0026845637583892616,
+      "position": 19.8
+    },
+    {
+      "page": "https://www.coffeebrew.coach/cold-brew",
+      "impressions": 790,
+      "ctr": 0.0012658227848101266,
+      "position": 17
+    },
+    {
+      "page": "https://www.coffeebrew.coach/",
+      "impressions": 214,
+      "ctr": 0.004672897196261682,
+      "position": 14.9
+    },
+    {
+      "page": "https://www.coffeebrew.coach/how-coffee-youtubers-make-money",
+      "impressions": 150,
+      "ctr": 0.006666666666666667,
+      "position": 7
+    },
+    {
+      "page": "https://www.coffeebrew.coach/french-press",
+      "impressions": 102,
+      "ctr": 0.00980392156862745,
+      "position": 13.1
+    },
+    {
+      "page": "https://www.coffeebrew.coach/espresso-pulling-too-fast",
+      "impressions": 982,
+      "ctr": 0,
+      "position": 9.1
+    },
+    {
+      "page": "https://www.coffeebrew.coach/aeropress",
+      "impressions": 463,
+      "ctr": 0,
+      "position": 18.4
+    },
+    {
+      "page": "https://www.coffeebrew.coach/moka-pot",
+      "impressions": 274,
+      "ctr": 0,
+      "position": 7.4
+    }
+  ]
+}
