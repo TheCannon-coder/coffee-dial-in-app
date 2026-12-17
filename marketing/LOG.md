@@ -114,3 +114,4 @@ defaults contact to a platform DM, and flags what Chris should verify before sen
 2026-12-14 · scorecard · memo written · marketing/memos/2026-12-14.md
 2026-12-15 · content · no new work qualifies (Dec 14 pull: page-1 pages already reworked, climbing pages left alone, no read dates due) · marketing/content/2026-12-15-no-new-work.md
 2026-12-16 · social · 5 drafts · marketing/social/2026-12-16/
+2026-12-17 · outreach · 1 draft (search surfaced only 1 usable creator) · marketing/outreach/2026-12-17.md
