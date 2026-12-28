@@ -1,0 +1,94 @@
+{
+  "generated_at": "2026-12-28T02:53:23.431Z",
+  "site": "sc-domain:coffeebrew.coach",
+  "startDate": "2026-11-28",
+  "endDate": "2026-12-25",
+  "totals": {
+    "clicks": 32,
+    "impressions": 8488,
+    "ctr": 0.0038,
+    "position": 12.9
+  },
+  "query_rows": 429,
+  "page_rows": 19,
+  "high_impressions_low_ctr": [
+    {
+      "page": "https://www.coffeebrew.coach/espresso-pulling-too-fast",
+      "impressions": 2515,
+      "ctr": 0.0015904572564612327,
+      "position": 7.8
+    },
+    {
+      "page": "https://www.coffeebrew.coach/best-affiliate-programs-for-coffee-creators",
+      "impressions": 659,
+      "ctr": 0.006069802731411229,
+      "position": 11
+    },
+    {
+      "page": "https://www.coffeebrew.coach/cold-brew",
+      "impressions": 1070,
+      "ctr": 0.002803738317757009,
+      "position": 21.1
+    },
+    {
+      "page": "https://www.coffeebrew.coach/v60",
+      "impressions": 990,
+      "ctr": 0.0030303030303030303,
+      "position": 15.6
+    },
+    {
+      "page": "https://www.coffeebrew.coach/moka-pot",
+      "impressions": 766,
+      "ctr": 0.0026109660574412533,
+      "position": 7.2
+    },
+    {
+      "page": "https://www.coffeebrew.coach/coffee-grind-size-guide",
+      "impressions": 242,
+      "ctr": 0.008264462809917356,
+      "position": 19.9
+    },
+    {
+      "page": "https://www.coffeebrew.coach/",
+      "impressions": 239,
+      "ctr": 0.008368200836820083,
+      "position": 10.9
+    },
+    {
+      "page": "https://www.coffeebrew.coach/aeropress",
+      "impressions": 464,
+      "ctr": 0.0021551724137931034,
+      "position": 20.1
+    },
+    {
+      "page": "https://www.coffeebrew.coach/french-press",
+      "impressions": 207,
+      "ctr": 0.004830917874396135,
+      "position": 10.4
+    },
+    {
+      "page": "https://www.coffeebrew.coach/coffee-subscription-affiliate-programs",
+      "impressions": 108,
+      "ctr": 0.009259259259259259,
+      "position": 16.1
+    },
+    {
+      "page": "https://www.coffeebrew.coach/why-does-my-coffee-taste-bitter",
+      "impressions": 186,
+      "ctr": 0,
+      "position": 9.9
+    },
+    {
+      "page": "https://www.coffeebrew.coach/how-to-dial-in-espresso",
+      "impressions": 107,
+      "ctr": 0,
+      "position": 42.5
+    },
+    {
+      "page": "https://www.coffeebrew.coach/chemex",
+      "impressions": 102,
+      "ctr": 0,
+      "position": 18.1
+    }
+  ]
+}
