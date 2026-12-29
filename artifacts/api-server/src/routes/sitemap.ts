@@ -43,7 +43,7 @@ const PAGES: Array<{
     summary: "Cold brew ratios (concentrate vs. ready-to-drink), grind size, and steep times." },
   { path: "/drip-machine", lastmod: "2026-07-06", changefreq: "monthly", priority: "0.8",
     summary: "Better drip machine coffee: ratio, water temperature, fresh grinding, and machine cleaning." },
-  { path: "/why-does-my-coffee-taste-bitter", lastmod: "2026-07-06", changefreq: "monthly", priority: "0.8",
+  { path: "/why-does-my-coffee-taste-bitter", lastmod: "2026-12-29", changefreq: "monthly", priority: "0.8",
     summary: "Bitter coffee is over-extraction — causes and fixes for every brew method." },
   { path: "/coffee-grind-size-guide", lastmod: "2026-07-06", changefreq: "monthly", priority: "0.8",
     summary: "Grind size chart for every method, from Turkish to cold brew, with taste-based calibration." },

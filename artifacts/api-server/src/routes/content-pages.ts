@@ -402,12 +402,12 @@ const dripMachineHtml = page({
 
 const bitterHtml = page({
   path: "/why-does-my-coffee-taste-bitter",
-  title: "Why Does My Coffee Taste Bitter? | Coffee Brew Coach",
+  title: "Why Does My Coffee Taste Bitter? Grind Coarser First",
   description:
-    "Bitter coffee is almost always over-extraction. Here's how to fix it for espresso, pour over, French press, and more.",
+    "Bitter coffee is over-extraction: grind too fine, water too hot, or steeping too long. Grind coarser first, then check heat and time. Fixes by method.",
   h1: "Why does my coffee taste bitter?",
   lead:
-    "Bitter coffee is almost always over-extraction — water has pulled too many compounds out of the grounds. But the cause of that over-extraction varies by brew method, and the fix is specific to each situation.",
+    "Grind coarser first. Bitter coffee is almost always over-extraction, and a grind that's too fine is the most common cause, then water that's too hot or brewing too long. Change one thing per brew; the right one depends on your method.",
   contentHtml: `
 <h2>What causes bitter coffee</h2>
 <p>Coffee contains hundreds of flavour compounds that extract at different rates. Acids and fruity notes extract first, sugars and body next, and finally bitter compounds. The goal is to stop extraction at the sweet spot — enough to get the good stuff, before the bitter compounds dominate.</p>
