@@ -123,3 +123,4 @@ defaults contact to a platform DM, and flags what Chris should verify before sen
 2026-12-28 · scorecard · memo written · marketing/memos/2026-12-28.md
 2026-12-29 · content · /why-does-my-coffee-taste-bitter · answer-first title, meta, lead (0 clicks at pos 9.9) · marketing/content/2026-12-29-bitter-snippet.md
 2026-12-30 · social · 5 drafts · marketing/social/2026-12-30/
+2026-12-31 · outreach · 3 drafts · marketing/outreach/2026-12-31.md
