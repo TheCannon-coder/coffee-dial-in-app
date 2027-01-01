@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { randomUUID } from "crypto";
-import { eq, and, ne, lt, desc } from "drizzle-orm";
+import { eq, and, ne, lt, desc, isNull } from "drizzle-orm";
 import { db, usersTable, brewsTable } from "@workspace/db";
 import { openai } from "@workspace/integrations-openai-ai-server";
 import { logger } from "../lib/logger";
@@ -111,13 +111,25 @@ router.post("/dialin", async (req, res) => {
       ? await db.query.usersTable.findFirst({ where: eq(usersTable.anonId, anonId) })
       : null;
 
+    // Someone who brewed before signing up: put the email on the account that
+    // already holds their brews instead of starting an empty second one. Only
+    // ever claims a row with no email, so it can't touch a real account.
+    if (!user && email && anonId) {
+      const [claimed] = await db
+        .update(usersTable)
+        .set({ email })
+        .where(and(eq(usersTable.anonId, anonId), isNull(usersTable.email)))
+        .returning();
+      user = claimed;
+    }
+
     if (!user) {
       const referralCode = makeReferralCode();
       const [created] = await db
         .insert(usersTable)
         .values({
           email: email ?? null,
-          anonId: anonId ?? null,
+          anonId: email ? null : (anonId ?? null),
           isPro: false,
           usesThisMonth: 0,
           monthKey,

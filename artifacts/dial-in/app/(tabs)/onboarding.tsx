@@ -140,7 +140,9 @@ export default function OnboardingScreen() {
   async function handleSkip() {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     await ensureAnonId();
-    setShowNotifPrompt(true);
+    // Straight to the first tip. Email and reminders are both asked on the
+    // result screen, once there's something worth saving.
+    router.replace('/first-brew');
   }
 
   async function handleEnableNotifications() {
@@ -203,6 +205,25 @@ export default function OnboardingScreen() {
             ))}
           </View>
 
+          {/* A referral code needs an account to redeem, so those people see
+              sign-in first. Everyone else gets a tip before we ask for anything. */}
+          {!referralCodeInput && (
+            <View style={styles.tryFirst}>
+              <Pressable
+                style={({ pressed }) => [styles.cta, { backgroundColor: colors.espresso, opacity: pressed || loading ? 0.8 : 1 }]}
+                onPress={handleSkip}
+                disabled={loading}
+              >
+                <Text style={[styles.ctaText, { color: colors.cream, fontFamily: 'DMSans_500Medium' }]}>
+                  Get my first tip →
+                </Text>
+              </Pressable>
+              <Text style={[styles.footnote, { color: colors.mutedForeground, fontFamily: 'DMSans_400Regular' }]}>
+                No account needed. Already have one? Sign in below.
+              </Text>
+            </View>
+          )}
+
           <View style={styles.form}>
             {appleAvailable && (
               <>
@@ -255,7 +276,7 @@ export default function OnboardingScreen() {
               disabled={loading}
             >
               <Text style={[styles.ctaText, { color: colors.cream, fontFamily: 'DMSans_500Medium' }]}>
-                {loading ? 'One moment...' : 'Start brewing →'}
+                {loading ? 'One moment...' : 'Continue with email →'}
               </Text>
             </Pressable>
 
@@ -290,11 +311,13 @@ export default function OnboardingScreen() {
             </Text>
           </View>
 
-          <Pressable onPress={handleSkip} style={styles.skip}>
-            <Text style={[styles.skipText, { color: colors.mutedForeground, fontFamily: 'DMSans_400Regular' }]}>
-              Continue without email →
-            </Text>
-          </Pressable>
+          {referralCodeInput ? (
+            <Pressable onPress={handleSkip} style={styles.skip}>
+              <Text style={[styles.skipText, { color: colors.mutedForeground, fontFamily: 'DMSans_400Regular' }]}>
+                Continue without email →
+              </Text>
+            </Pressable>
+          ) : null}
         </ScrollView>
       </KeyboardAvoidingView>
 
@@ -337,6 +360,7 @@ const styles = StyleSheet.create({
   featureText: { flex: 1, gap: 2 },
   featureTitle: { fontSize: 15 },
   featureDesc: { fontSize: 13, lineHeight: 18 },
+  tryFirst: { gap: 12, marginBottom: 28 },
   form: { gap: 12, marginBottom: 16 },
   appleBtn: { height: 52, width: '100%' },
   divider: { flexDirection: 'row', alignItems: 'center', gap: 10 },
