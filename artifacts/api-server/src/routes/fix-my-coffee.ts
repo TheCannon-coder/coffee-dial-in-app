@@ -21,7 +21,7 @@ const table = `
     ${FIX_METHODS.map(
       m =>
         `<tr><th scope="row"><a href="${m.guide}">${m.label}</a></th>${problems
-          .map(t => `<td>${FIXES[m.key][t.key].change}</td>`)
+          .map(t => `<td data-taste="${t.label}">${FIXES[m.key][t.key].change}</td>`)
           .join("")}</tr>`,
     ).join("\n")}
   </tbody>
@@ -58,6 +58,15 @@ const body = `
   .fx-next a.guide { color: #6B4226; font-size: 15px; text-underline-offset: 3px; }
   .fx-table th a { color: #2C1A0E; }
   @media (min-width: 700px) { .fx-table { display: table; } .fx-table th, .fx-table td { white-space: normal; } }
+  /* Phones: one block per brewer, so no fix is hidden off the side. */
+  @media (max-width: 699px) {
+    .fx-table, .fx-table tbody, .fx-table tr, .fx-table th, .fx-table td { display: block; white-space: normal; }
+    .fx-table thead { display: none; }
+    .fx-table tr { border: 1px solid #E0D5C8; border-radius: 12px; overflow: hidden; margin-bottom: 14px; }
+    .fx-table td { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px; }
+    .fx-table td::before { content: attr(data-taste); color: #6B4226; }
+    .fx-table td:last-child { border-bottom: none; }
+  }
   noscript p { color: #F0E4D8; }
 </style>
 <section class="fx">
