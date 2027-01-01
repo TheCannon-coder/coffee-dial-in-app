@@ -124,3 +124,4 @@ defaults contact to a platform DM, and flags what Chris should verify before sen
 2026-12-29 · content · /why-does-my-coffee-taste-bitter · answer-first title, meta, lead (0 clicks at pos 9.9) · marketing/content/2026-12-29-bitter-snippet.md
 2026-12-30 · social · 5 drafts · marketing/social/2026-12-30/
 2026-12-31 · outreach · 3 drafts · marketing/outreach/2026-12-31.md
+2027-01-01 · content · none · no new GSC pull, no open read dates, no change · marketing/content/2027-01-01-no-new-work.md
