@@ -64,7 +64,8 @@ export default function FirstBrewScreen() {
           onPress={() => {
             if (method) { setMethod(null); return; }
             if (showCustom) { setShowCustom(false); return; }
-            router.back();
+            if (router.canGoBack()) router.back();
+            else router.replace('/home');
           }}
           style={styles.backBtn}
         >

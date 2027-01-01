@@ -17,6 +17,7 @@ import { maybeAskForReview } from '@/lib/review';
 import { useColors } from '@/hooks/useColors';
 import { dialIn, submitFeedback } from '@/lib/api';
 import { useUser } from '@/context/UserContext';
+import { useNotifications } from '@/hooks/useNotifications';
 import { generateId, getItem, setItem, getBrewCount, KEYS, FREE_BREW_LIMIT } from '@/lib/storage';
 import { scheduleWeekOneNudges, refreshMorningReminder } from '@/lib/notifications';
 import { tweakPhrase } from '@/lib/adjustments';
@@ -48,7 +49,8 @@ export default function TastingScreen() {
     () => params.sessionId ?? Math.random().toString(36).slice(2) + Date.now().toString(36)
   );
 
-  const { email, isPro, updateUserStats, addOrUpdateCoffee, ensureAnonId, setEmail: saveUserEmail, referralCode } = useUser();
+  const { email, isPro, updateUserStats, addOrUpdateCoffee, ensureAnonId, anonId, setEmail: saveUserEmail, referralCode } = useUser();
+  const { permission, enable: enableReminders } = useNotifications();
 
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [freeText, setFreeText] = useState('');
@@ -86,13 +88,42 @@ export default function TastingScreen() {
 
   const canSubmit = selected.size > 0 || freeText.trim().length > 0;
 
+  function saveThisCoffee(tip: string, change: string) {
+    addOrUpdateCoffee({
+      id: generateId(),
+      coffeeName: params.coffeeName ?? params.method,
+      method: params.method,
+      dose: params.dose ?? '',
+      water: params.water ?? '',
+      brewTime: params.brewTime ?? '',
+      waterTemp: params.waterTemp ?? '',
+      grinderNotes: (params.grinderNotes ?? '').trim(),
+      freeNotes: freeText.trim(),
+      advice: tip,
+      adjustment: change,
+      savedAt: new Date().toISOString(),
+      adjustmentHistory: [...adjustmentHistory, change],
+    });
+  }
+
+  async function handleRemindMe() {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    const tweak = tweakPhrase(adjustment);
+    if (!tweak || !(await enableReminders())) return;
+    setTomorrowReady(await refreshMorningReminder({ coffeeName: params.coffeeName ?? params.method, tweak }));
+    // The first-week nudges couldn't be scheduled before permission was given.
+    if ((await getBrewCount()) <= 1) scheduleWeekOneNudges().catch(() => {});
+  }
+
   async function handleDialIn() {
     if (!canSubmit) return;
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     setStage('loading');
 
     const tastingNotes = Array.from(selected).join(', ');
-    const currentAnonId = email ? undefined : await ensureAnonId();
+    // Signed-in people keep sending their old anon id so the server can move the
+    // brews they logged before adding an email onto the same account.
+    const currentAnonId = email ? anonId : await ensureAnonId();
 
     try {
       const result = await dialIn({
@@ -142,22 +173,7 @@ export default function TastingScreen() {
         updateUserStats(result.isPro, FREE_BREW_LIMIT - result.usesRemaining, FREE_BREW_LIMIT);
 
         if (email) {
-          const newHistory = [...adjustmentHistory, result.adjustment];
-          addOrUpdateCoffee({
-            id: generateId(),
-            coffeeName: params.coffeeName ?? params.method,
-            method: params.method,
-            dose: params.dose ?? '',
-            water: params.water ?? '',
-            brewTime: params.brewTime ?? '',
-            waterTemp: params.waterTemp ?? '',
-            grinderNotes: (params.grinderNotes ?? '').trim(),
-            freeNotes: freeText.trim(),
-            advice: result.advice,
-            adjustment: result.adjustment,
-            savedAt: new Date().toISOString(),
-            adjustmentHistory: newHistory,
-          });
+          saveThisCoffee(result.advice, result.adjustment);
           setSaved(true);
         }
 
@@ -212,6 +228,9 @@ export default function TastingScreen() {
     setSaving(true);
     try {
       await saveUserEmail(saveEmail.trim().toLowerCase());
+      // The brew was logged before there was an account, so it isn't in their
+      // coffees yet. Saving it is what the button promises.
+      saveThisCoffee(advice, adjustment);
       setSaved(true);
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     } catch {
@@ -300,6 +319,18 @@ export default function TastingScreen() {
             ☕ This tweak will be waiting in tomorrow morning's reminder.
           </Text>
         )}
+
+        {stage === 'result' && !tomorrowReady && permission === 'undetermined' && !!tweakPhrase(adjustment) && (
+          <Pressable
+            onPress={handleRemindMe}
+            style={({ pressed }) => [styles.remindBtn, { borderColor: colors.border, backgroundColor: colors.card, opacity: pressed ? 0.7 : 1 }]}
+          >
+            <Feather name="bell" size={16} color={colors.accent} />
+            <Text style={[styles.remindText, { color: colors.espresso, fontFamily: 'DMSans_500Medium' }]}>
+              Remind me of this tomorrow morning
+            </Text>
+          </Pressable>
+        )}
       </ScrollView>
 
       <View style={[styles.footer, { borderTopColor: colors.border, paddingBottom: insets.bottom + 16, backgroundColor: colors.background }]}>
@@ -353,6 +384,8 @@ export default function TastingScreen() {
 }
 
 const styles = StyleSheet.create({
+  remindBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderWidth: 1.5, borderRadius: 100, paddingVertical: 14, paddingHorizontal: 16, marginTop: 16 },
+  remindText: { fontSize: 15 },
   tomorrowNote: {
     fontSize: 13,
     textAlign: 'center',
