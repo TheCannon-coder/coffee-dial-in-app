@@ -13,20 +13,6 @@ const pills = (name: string, items: ReadonlyArray<{ key: string; label: string }
     )
     .join("\n");
 
-const problems = FIX_TASTES.filter(t => t.key !== "good");
-const table = `
-<table class="grind-table fx-table">
-  <thead><tr><th scope="col">Brewer</th>${problems.map(t => `<th scope="col">${t.label}</th>`).join("")}</tr></thead>
-  <tbody>
-    ${FIX_METHODS.map(
-      m =>
-        `<tr><th scope="row"><a href="${m.guide}">${m.label}</a></th>${problems
-          .map(t => `<td data-taste="${t.label}">${FIXES[m.key][t.key].change}</td>`)
-          .join("")}</tr>`,
-    ).join("\n")}
-  </tbody>
-</table>`;
-
 // "<" escaped so the JSON can never close the script tag.
 const data = JSON.stringify({
   fixes: FIXES,
@@ -56,29 +42,17 @@ const body = `
   .fx-next { border-top: 1px solid #E0D5C8; margin-top: 20px; padding-top: 20px; }
   .fx-next .download-btns { justify-content: flex-start; margin: 16px 0 14px; }
   .fx-next a.guide { color: #6B4226; font-size: 15px; text-underline-offset: 3px; }
-  .fx-table th a { color: #2C1A0E; }
-  @media (min-width: 700px) { .fx-table { display: table; } .fx-table th, .fx-table td { white-space: normal; } }
-  /* Phones: one block per brewer, so no fix is hidden off the side. */
-  @media (max-width: 699px) {
-    .fx-table, .fx-table tbody, .fx-table tr, .fx-table th, .fx-table td { display: block; white-space: normal; }
-    .fx-table thead { display: none; }
-    .fx-table tr { border: 1px solid #E0D5C8; border-radius: 12px; overflow: hidden; margin-bottom: 14px; }
-    .fx-table td { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px; }
-    .fx-table td::before { content: attr(data-taste); color: #6B4226; }
-    .fx-table tr:last-child td:not(:last-child) { border-bottom: 1px solid #E0D5C8; }
-    .fx-table td:last-child { border-bottom: none; }
-  }
   noscript p { color: #F0E4D8; }
 </style>
 <section class="fx">
   <div class="fx-inner">
     <h1>What's wrong with your coffee?</h1>
-    <p class="lead">Two taps, one change to make on your next cup. No download, no email.</p>
+    <p class="lead">I own a caf&eacute; in Hamilton and dial in espresso every morning. Tell me how your cup tasted and I'll tell you the first thing I'd change.</p>
     <form id="fx-form">
       <fieldset><legend>How did you brew it?</legend><div class="fx-pills">${pills("method", FIX_METHODS)}</div></fieldset>
       <fieldset><legend>How did it taste?</legend><div class="fx-pills">${pills("taste", FIX_TASTES)}</div></fieldset>
     </form>
-    <noscript><p>The table below has every answer.</p></noscript>
+    <noscript><p>This tool needs JavaScript. The <a href="/why-does-my-coffee-taste-bitter" style="color:#FAF7F2">guides</a> cover the same fixes.</p></noscript>
     <div class="fx-result" id="fx-result" role="status" hidden>
       <p class="for" id="fx-for"></p>
       <h2 id="fx-change"></h2>
@@ -92,9 +66,6 @@ const body = `
   </div>
 </section>
 <div class="content-body">
-  <h2>Every fix on one page</h2>
-  <p>I own a caf&eacute; in Hamilton and dial in espresso every morning. This is where I'd start with each of these cups. Make one change at a time, or you won't know which one worked.</p>
-  ${table}
   <h2>When the cup is two things at once</h2>
   <p>Sour and thin? Fix the sour first. Once that's gone, the cup often feels fuller without adding any coffee. Same with bitter and weak: sort the bitterness, then see if it still needs more coffee.</p>
 </div>
