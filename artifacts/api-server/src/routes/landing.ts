@@ -11,6 +11,7 @@ const BREW_GUIDES = [
   { href: "/v60", label: "How to brew V60 coffee" },
   { href: "/aeropress", label: "AeroPress brewing guide" },
   { href: "/aeropress-too-weak", label: "AeroPress coffee too weak — fix it" },
+  { href: "/french-press", label: "French press brewing guide" },
   { href: "/chemex", label: "How to brew Chemex coffee" },
   { href: "/kalita-wave", label: "Kalita Wave brewing guide" },
   { href: "/moka-pot", label: "Moka pot coffee too bitter — fix it" },
@@ -45,7 +46,7 @@ ${FAVICON_LINKS}
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.coffeebrew.coach/" />
   <meta property="og:title" content="Coffee Brew Coach — Coffee Coaching App" />
-  <meta property="og:description" content="Describe your brew. Get one specific fix. Better coffee on the next cup. Free for iOS and Android." />
+  <meta property="og:description" content="Describe your brew. Get one specific fix. Better coffee on the next cup. Free on iPhone." />
   <meta property="og:image" content="https://www.coffeebrew.coach/screenshots/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -114,6 +115,7 @@ ${FAVICON_LINKS}
       color: #6B5040;
       margin-top: 14px;
     }
+    .hero-try { color: #FAF7F2; font-size: 16px; font-weight: 600; margin-top: 20px; text-underline-offset: 4px; }
     .hero-rating {
       font-size: 14px;
       color: #D4B99A;
@@ -385,6 +387,7 @@ ${renderNav()}
       <h1>Coaching that tells you exactly why your coffee tastes wrong — and how to fix it.</h1>
       <p class="hero-sub">Describe your brew. Get one specific fix. Better coffee on the next cup.</p>
       ${DOWNLOAD_BTNS}
+      <a class="hero-try" href="/fix-my-coffee">Or fix today's cup right here, no download</a>
       <!--APP_RATING-->
       <p class="hero-fine">Free · iOS · Android coming soon · No credit card required</p>
     </div>
@@ -554,15 +557,15 @@ router.get("/", (req, res) => {
     const refHtml = html
       .replace(
         '<meta property="og:title" content="Coffee Brew Coach — Coffee Coaching App" />',
-        `<meta property="og:title" content="Your friend is sharing Dial In with you 🎁" />`
+        `<meta property="og:title" content="Your friend is sharing Coffee Brew Coach with you 🎁" />`
       )
       .replace(
-        '<meta property="og:description" content="Describe your brew. Get one specific fix. Better coffee on the next cup. Free for iOS and Android." />',
+        '<meta property="og:description" content="Describe your brew. Get one specific fix. Better coffee on the next cup. Free on iPhone." />',
         `<meta property="og:description" content="Use code ${safe} at sign-in to get your first month of Pro free. AI coffee coaching for espresso, pour over, and more." />`
       )
       .replace(
         '<meta name="twitter:title" content="Coffee Brew Coach — Coffee Coaching App" />',
-        `<meta name="twitter:title" content="Your friend is sharing Dial In with you 🎁" />`
+        `<meta name="twitter:title" content="Your friend is sharing Coffee Brew Coach with you 🎁" />`
       )
       .replace(
         '<meta name="twitter:description" content="Describe your brew. Get one specific fix. Better coffee on the next cup." />',
