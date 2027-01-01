@@ -2,7 +2,7 @@ export const APP_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
   "name": "Coffee Brew Coach",
-  "operatingSystem": "iOS, Android",
+  "operatingSystem": "iOS",
   "applicationCategory": "FoodAndDrinkApplication",
   "offers": {
     "@type": "Offer",
@@ -107,6 +107,9 @@ export const COMMON_CSS = `
   .nav-links { display: flex; gap: 20px; align-items: center; }
   .nav-links a { color: #A89080; font-size: 13px; text-decoration: none; font-weight: 500; }
   .nav-links a:hover { color: #FAF7F2; }
+  .nav-logo, .nav-links a { white-space: nowrap; }
+  /* Affiliates stays in the footer on phones, where the bar has no room for it. */
+  @media (max-width: 480px) { .nav-links { gap: 16px; } .nav-links a[href="/affiliate/become"] { display: none; } }
 
   /* ── Content hero ─── */
   .content-hero { background: #2C1A0E; padding: 64px 24px 56px; text-align: center; }
@@ -428,7 +431,7 @@ export function renderNav(): string {
 <nav class="site-nav" aria-label="Site navigation">
   <a class="nav-logo" href="/">Coffee Brew Coach</a>
   <div class="nav-links">
-    <a href="/">Home</a>
+    <a href="/fix-my-coffee">Fix my coffee</a>
     <a href="/affiliate/become">Affiliates</a>
     <a href="https://apps.apple.com/app/id6777418888" target="_blank" rel="noopener">Download</a>
   </div>
@@ -442,6 +445,7 @@ export function renderFooter(): string {
     <p class="footer-wordmark">Coffee Brew Coach</p>
     <div class="footer-links">
       <a href="/">Home</a>
+      <a href="/fix-my-coffee">Fix my coffee</a>
       <a href="/affiliate/become">Become an Affiliate</a>
       <a href="/how-coffee-youtubers-make-money">How Coffee YouTubers Make Money</a>
       <a href="/best-affiliate-programs-for-coffee-creators">Best Affiliate Programs for Creators</a>

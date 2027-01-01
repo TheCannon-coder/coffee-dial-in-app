@@ -15,8 +15,10 @@ const PAGES: Array<{
   // One-line summary used by /llms.txt. Pages without it are sitemap-only.
   summary?: string;
 }> = [
-  { path: "/", lastmod: "2026-07-31", changefreq: "weekly", priority: "1.0",
+  { path: "/", lastmod: "2027-01-01", changefreq: "weekly", priority: "1.0",
     summary: "Coffee Brew Coach — an iOS app that diagnoses why your coffee tastes wrong and gives one specific fix per brew." },
+  { path: "/fix-my-coffee", lastmod: "2027-01-01", changefreq: "monthly", priority: "0.9",
+    summary: "Free tool: pick a brewer and how the cup tasted, get the one change to make next brew. Includes the full table of fixes by brewer." },
   { path: "/affiliate/become", lastmod: "2026-09-17", changefreq: "monthly", priority: "0.9",
     summary: "Affiliate program: $0.75–$2 every month per referred monthly Pro subscriber, $5–$15 per annual subscriber (paid over the year); referred users get a month free; self-serve join in the app (US/CA)." },
   { path: "/espresso", lastmod: "2026-07-31", changefreq: "monthly", priority: "0.8",
