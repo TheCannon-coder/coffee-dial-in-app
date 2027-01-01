@@ -65,6 +65,7 @@ const body = `
     .fx-table tr { border: 1px solid #E0D5C8; border-radius: 12px; overflow: hidden; margin-bottom: 14px; }
     .fx-table td { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px; }
     .fx-table td::before { content: attr(data-taste); color: #6B4226; }
+    .fx-table tr:last-child td:not(:last-child) { border-bottom: 1px solid #E0D5C8; }
     .fx-table td:last-child { border-bottom: none; }
   }
   noscript p { color: #F0E4D8; }
